@@ -1,6 +1,34 @@
 #include "Biblio.h"
 
+void quick_sort(long tab[], int left, int right) {
+    int i = left;
+    int j = right;
+    long pivot = tab[(left + right) / 2];
+    long temp;
 
+    while (i <= j) {
+        while (tab[i] < pivot) {
+            i++;
+        }
+        while (tab[j] > pivot) {
+            j--;
+        }
+        if (i <= j) {
+            temp = tab[i];
+            tab[i] = tab[j];
+            tab[j] = temp;
+            i++;
+            j--;
+        }
+    }
+
+    if (left < j) {
+        quick_sort(tab, left, j);
+    }
+    if (i < right) {
+        quick_sort(tab, i, right);
+    }
+}
 
 void init_tab(Tab tab[]) {
     for (int i = 0; i < NB_YEARS; i++) {
@@ -10,6 +38,9 @@ void init_tab(Tab tab[]) {
         tab[i].nb_deaths = 0;
         tab[i].nb_seriously_injured = 0;
         tab[i].nb_minor_injuries = 0;
+        tab[i].ids_temp = NULL;
+        tab[i].nb_rows = 0;
+        tab[i].capacity = 0;
     }
 }
 
@@ -35,6 +66,11 @@ void load_data(char* filename, Tab tab[]) {
     while(fgets(line, sizeof(line), f) != NULL){
         int res = sscanf(line, "%d;%ld;%s;%d;%d;%d;%d;%d;%d", &year, &collision_id, vehicle_id, &location, &user_type, 
             &severity, &gender, &birth_year, &purpose);
+
+        if (res < 6 || year < MIN_YEAR || year > MAX_YEAR) {
+            continue;
+        }
+
         // Corresponding cell in the table
         int index = year - MIN_YEAR;
 
@@ -49,9 +85,42 @@ void load_data(char* filename, Tab tab[]) {
             tab[index].nb_minor_injuries++;
         }
 
-        fclose(f);
+        if(tab[index].nbrows >= tab[index].capacity){
+            int new_cap;
+            if (tab[index].capacity == 0) {
+                new_cap = 100;
+            } else {
+                new_cap = tab[index].capacity * 2;
+            }
+            long* tmp = realloc(tab[index].ids_temp, new_cap * sizeof(long));
+            if(tmp == NULL){
+                printf("Erreur allocation mémoire \n");
+                fclose(f);
+                exit(5);
+            }
+            tab[index].ids_temp = tmp;
+            tab[index].capacity = new_cap;
+        }
+        tab[index].ids_temp[tab[index].nb_rows] = collision_id;
+        tab[index].nb_rows++;
     }
 
+    fclose(f);
+
+    for(int i = 0; i < 20; i++){
+        if(tab[i].nb_rows > 0){
+            quick_sort(tab[i].ids_temp, 0, tab[i].nb_rows - 1);
+            int unique = 1;
+            for(int j = 1; j < tab[i].nb_rows; j++){
+                if(tab[i].ids_temp[j] != tab[i].ids_temp[j - 1]){
+                    unique++;
+                }
+            }
+            tab[i].nb_accidents = unique;
+        }
+        free(tab[i].ids_temp);
+        tab[i].ids_temp = NULL;
+    }
 }
 
 
@@ -69,6 +138,43 @@ void display_year(Tab tab[], int year){
     printf("----------------------------------------\n");
 }
 
+void display_best_worst(Tab tab[]){
+    int best_acc = -1;
+    int worst_acc = -1;
+    int best_deaths = -1;
+    int worst_deaths = -1;
+
+    for(int i = 0; i < 20; i++){
+        if(tab[i].nb_accidents == 0){
+            continue;
+        }
+        if(best_acc == -1 || tab[i].nb_accidents < tab[best_acc].nb_accidents){
+            best_acc = i;
+        }
+        if(worst_acc == -1 || tab[i].nb_accidents > tab[worst_acc].nb_accidents){
+            worst_acc = i;
+        }
+        if(best_deaths == -1 || tab[i].nb_deaths < tab[best_deaths].nb_deaths){
+            best_deaths = i;
+        }
+        if(worst_deaths == -1 || tab[i].nb_deaths > tab[worst_deaths].nb_deaths){
+            worst_deaths = i;
+        }
+    }
+
+    if(best_acc == -1){
+        printf("Aucune donnée disponible. \n");
+        return;
+    }
+
+    printf("\n------ Meilleure et pire année ------\n");
+    printf("Moins d'accidents : %d (%d accidents)\n", tab[best_acc].year, tab[best_acc].nb_accidents);
+    printf("Plus d'accidents : %d (%d accidents)\n", tab[worst_acc].year, tab[worst_acc].nb_accidents);
+    printf("Moins de morts : %d (%d morts)\n", tab[best_deaths].year, tab[best_deaths].nb_deaths);
+    printf("Plus de morts : %d (%d morts)\n", tab[worst_deaths].year, tab[worst_deaths].nb_deaths);
+    printf("-----------------------------------\n");
+}
+
 
 void menu_year_data(char* filename){
     // Size by number of years
@@ -81,7 +187,7 @@ void menu_year_data(char* filename){
     while(choice != 0){
         printf("\n====== MENU YEAR DATA ======\n");
         printf("1. Voir les statistiques pour un an (2005-2024)\n");
-        printf("2. Voir la meilleure et la pire année (pas encore faite)\n");
+        printf("2. Voir la meilleure et la pire année \n");
         printf("0. Quitter\n");
         printf("Veuillez faire votre choix : ");
 
@@ -99,7 +205,7 @@ void menu_year_data(char* filename){
             }while(year < MIN_YEAR || year > MAX_YEAR);
             display_year(tab, year);
         }else if(choice == 2){
-
+            display_best_worst(tab);
         }else if(choice != 0){
             printf("Choix incorrect, veuillez réessayer.\n");
         }
