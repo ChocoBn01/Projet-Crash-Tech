@@ -42,6 +42,16 @@ typedef struct Age{
     struct Age* next;
 }Age;
 
+typedef struct Gen{
+    int gen;
+    int walker;
+    int driver;
+    int passenger;
+    int male;
+    int female;
+    struct Gen* next;
+}Gen;
+
 typedef struct Node{
     Accident accident;
     struct Node* next;
