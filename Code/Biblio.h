@@ -7,6 +7,7 @@
 #define couleur(param) printf("\033[%sm",param)
 #define MIN_YEAR 2005
 #define MAX_YEAR 2024
+#define NB_YEARS 20
 
 // accident's structure
 typedef struct{
