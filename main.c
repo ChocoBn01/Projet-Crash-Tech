@@ -1,4 +1,3 @@
-#include "Code/Biblio.h"
 #include "Code/year_data.h"
 
 int main(int argc, char* argv[]) {
