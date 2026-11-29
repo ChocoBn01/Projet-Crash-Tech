@@ -29,6 +29,9 @@ typedef struct {
     int nb_deaths;
     int nb_seriously_injured;
     int nb_minor_injuries;
+    long* ids_temp;
+    int nb_rows;
+    int capacity;
 }Tab;
 
 // AGE_DATA's structure
