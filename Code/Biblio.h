@@ -5,9 +5,6 @@
 #include <time.h>
 #include <unistd.h>
 #define couleur(param) printf("\033[%sm",param)
-#define MIN_YEAR 2005
-#define MAX_YEAR 2024
-#define NB_YEARS 20
 
 // accident's structure
 typedef struct{
@@ -34,8 +31,17 @@ typedef struct {
     int nb_rows;
     int capacity;
 }Tab;
-
 // AGE_DATA's structure
+typedef struct Age{
+    int age;
+    int walker;
+    int driver;
+    int passenger;
+    int male;
+    int female;
+    struct Age* next;
+}Age;
+
 typedef struct Node{
     Accident accident;
     struct Node* next;
@@ -48,4 +54,3 @@ typedef struct Leaf{
     struct Leaf* ls;
     struct Leaf* rs;
 }Leaf;
-
