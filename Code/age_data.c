@@ -1,5 +1,4 @@
 #include "Biblio.h"
-#include <stdio.h>
 
 void aff_generation(int n){
     if(n==0){
@@ -260,13 +259,25 @@ int main_ask(int ask){
     return ans;
 }
 void free_node(Node* node){
-
+    if(node==NULL){
+        return;
+    }
+    free_node(node->next);
+    free(node);
 }
 void free_age(Age* age){
-
+    if(age==NULL){
+        return;
+    }
+    free_age(age->next);
+    free(age);
 }
 void free_gen(Gen* gen){
-
+    if(gen==NULL){
+        return;
+    }
+    free_gen(gen->next);
+    free(gen);
 }
 int class_gen(int val){
     if(val >= 1860 && val <= 1882){
@@ -552,6 +563,7 @@ Node* crea_node(Accident accident, Node* node){
     new->next=node;
     return new;
 }
+
 void main(int argc, char **argv){
     Node* node=NULL;
     Age* age=NULL;
@@ -570,14 +582,20 @@ void main(int argc, char **argv){
                     printf("\nErreur d'ouverture");
                     return;
                 }
-                int ligne[9];
-
-
-
-
-
-
-
+                char* line=malloc(sizeof(char)*40);
+                char* vehicule_id=malloc(sizeof(char)*8);
+                fgets(NULL, 256, file);
+                Accident accident;
+                while (fgets(line, sizeof(line), file) != NULL) {
+                    for (int i = 0; line[i] != '\0'; i++) {
+                        if (line[i] == ';') {
+                            line[i] = ' ';
+                        }
+                    }
+                    sscanf(line, "%d %d %s %d %d %d %d %d %d",&accident.year, &accident.collision_id, accident.vehicle_id, &accident.location, &accident.user_type, &accident.severity, &accident.gender, &accident.birth_year, &accident.purpose);
+                    node=crea_node(accident, node);
+                    crea_age_and_gen(node, &age, &gen);
+                }
                 fclose(file);
             }
             sort=main_ask(2);
