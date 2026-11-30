@@ -5,6 +5,9 @@
 #include <time.h>
 #include <unistd.h>
 #define couleur(param) printf("\033[%sm",param)
+#define MAX_YEAR 2024
+#define MIN_YEAR 2005
+#define NB_YEARS 20
 
 // accident's structure
 typedef struct{
