@@ -13,3 +13,18 @@ int max_int(int a, int b) {
     }
     return b;
 }
+
+
+Victim* create_victim(int user_type, int gender, int age, int severity) {
+    Victim* v = malloc(sizeof(Victim));
+    if (v == NULL) {
+        printf("Erreur allocation memoire victime\n");
+        exit(1);
+    }
+    v->user_type = user_type;
+    v->gender = gender;
+    v->age = age;
+    v->severity = severity;
+    v->next = NULL;
+    return v;
+}
