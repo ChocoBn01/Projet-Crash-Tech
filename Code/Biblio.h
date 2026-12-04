@@ -77,7 +77,10 @@ typedef struct Vehicle {
 } Vehicle;
 
 typedef struct Leaf{
-    Accident accident;
+    long long key;     
+    int year;
+    long collision_id;
+    Vehicle* vehicles;
     int eq;
     struct Leaf* ls;
     struct Leaf* rs;
