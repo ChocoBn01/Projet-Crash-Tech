@@ -28,3 +28,17 @@ Victim* create_victim(int user_type, int gender, int age, int severity) {
     v->next = NULL;
     return v;
 }
+
+
+void add_victim(Vehicle* veh, int user_type, int gender, int age, int severity) {
+    Victim* v = create_victim(user_type, gender, age, severity);
+    if (veh->victims == NULL) {
+        veh->victims = v;
+    } else {
+        Victim* cur = veh->victims;
+        while (cur->next != NULL) {
+            cur = cur->next;
+        }
+        cur->next = v;
+    }
+}
