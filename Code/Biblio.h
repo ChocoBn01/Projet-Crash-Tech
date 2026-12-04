@@ -61,6 +61,21 @@ typedef struct Node{
 }Node;
 
 //CRASH_DATA's structure
+typedef struct Victim {
+    int user_type;
+    int gender;
+    int age;
+    int severity;
+    struct Victim* next;
+} Victim;
+
+typedef struct Vehicle {
+    char vehicle_id[32];
+    int purpose;
+    Victim* victims;
+    struct Vehicle* next;
+} Vehicle;
+
 typedef struct Leaf{
     Accident accident;
     int eq;
