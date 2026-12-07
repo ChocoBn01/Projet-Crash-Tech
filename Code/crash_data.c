@@ -200,3 +200,27 @@ Leaf* search_avl(Leaf* a, long long key){
         return search_avl(a->rs, key);
     }
 }
+
+
+void free_avl(Leaf* a) {
+    if (a == NULL) {
+        return;
+    }
+    free_avl(a->ls);
+    free_avl(a->rs);
+
+    Vehicle* veh = a->vehicles;
+    while (veh != NULL) {
+        Victim* vic = veh->victims;
+        while (vic != NULL) {
+            Victim* next_vic = vic->next;
+            free(vic);
+            vic = next_vic;
+        }
+        Vehicle* next_veh = veh->next;
+        free(veh);
+        veh = next_veh;
+    }
+
+    free(a);
+}
