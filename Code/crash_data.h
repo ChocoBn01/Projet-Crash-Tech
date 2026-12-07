@@ -21,5 +21,6 @@ Leaf* insert_avl(Leaf* a, long long key, int year, long collision_id,
                  int gender, int age, int severity, int* h);
 
 Leaf* search_avl(Leaf* a, long long key);
+void free_avl(Leaf* a);
 
 #endif
