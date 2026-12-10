@@ -22,5 +22,8 @@ Leaf* insert_avl(Leaf* a, long long key, int year, long collision_id,
 
 Leaf* search_avl(Leaf* a, long long key);
 void free_avl(Leaf* a);
+Leaf* load_crash_data(char* filename);
+void display_crash(Leaf* crash);
+void menu_crash_data(char* filename);
 
 #endif
