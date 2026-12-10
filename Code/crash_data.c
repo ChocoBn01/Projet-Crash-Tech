@@ -201,6 +201,130 @@ Leaf* search_avl(Leaf* a, long long key){
     }
 }
 
+Leaf* load_crash_data(char* filename){
+    FILE* f = fopen(filename, "r");
+    if(f == NULL){
+        printf("Erreur ouverture fichier crash data\n");
+        exit(3);
+    }
+
+    char line[512];
+    if(fgets(line, sizeof(line), f) == NULL){
+        printf("Le fichier est vide\n");
+        fclose(f);
+        exit(4);
+    }
+
+    Leaf* root = NULL;
+    int h = 0;
+
+    int year, location, user_type, severity, gender, birth_year, purpose;
+    long collision_id;
+    char vehicle_id[64];
+
+    while(fgets(line, sizeof(line), f) != NULL){
+       for (int i = 0; line[i] != '\0'; i++) {
+            if (line[i] == ';') {
+                line[i] = ' ';
+            }
+        }
+        int res = sscanf(line, "%d %ld %s %d %d %d %d %d %d", &year, &collision_id, vehicle_id, &location, &user_type, 
+                        &severity, &gender, &birth_year, &purpose);
+        
+        if(res < 9){
+            continue;
+        }
+
+        long long key = year * 100000000 + collision_id;
+        int age = year - birth_year;
+        if(birth_year <= 0 || year < 0){
+            age = -1;
+        }
+        h = 0;
+        root = insert_avl(root, key, year, collision_id, vehicle_id, purpose, user_type,
+                        gender, age, severity, &h);
+    }
+    fclose(f);
+    return root;
+}
+
+
+void display_crash(Leaf* crash){
+    if(crash == NULL){
+        printf("\nAucun accident trouvé avec ces identifiants\n");
+        return;
+    }
+    printf("\n========================================\n");
+    printf("Accident %d - ID %ld (Cle : %lld)\n", crash->year, crash->collision_id, crash->key);
+    printf("========================================\n");
+
+    Vehicle* veh = crash->vehicles;
+    while(veh != NULL){
+        printf("\nVehicule [%s] - Trajet : ", veh->vehicle_id);
+        if(veh->purpose == 1){
+            printf("Domicile - Travail\n");
+        }else if(veh->purpose == 2){
+            printf("Domicile - école\n");
+        }else if(veh->purpose == 3){
+            printf("Courses\n");
+        }else if(veh->purpose == 4){
+            printf("Déplacement professionnel\n");
+        }else if(veh->purpose == 5){
+            printf("Loisirs\n");
+        }else if(veh->purpose == 6){
+            printf("Autre\n");
+        }else{
+            printf("Non renseigné\n");
+        }
+
+        Victim* vic = veh->victims;
+        int num = 1;
+        while(vic != NULL){
+            printf("   Victime %d : ", num);
+            if(vic->user_type == 1){
+                printf("Conducteur | ");
+            }else if(vic->user_type == 2){
+                printf("Passager | ");
+            }else if(vic->user_type == 3){
+                printf("Pieton | ");
+            }else{
+                printf("Autre | ");
+            }
+
+            if(vic->gender == 1){
+                printf("Homme | ");
+            }else if(vic->gender == 2){
+                printf("Femme | ");
+            }else{
+                printf("Genre inconnu | ");
+            }
+
+            if(vic->age >= 0){
+                printf("%d ans | ", vic->age);
+            }else{
+                printf("Age inconnu | ");
+            }
+
+            if(vic->severity == 1){
+                printf("Indemne\n");
+            }else if(vic->severity == 2){
+                printf("Tué\n");
+            }else if(vic->severity == 3){
+                printf("Blessé grave\n");
+            }else if(vic->severity == 4){
+                printf("Blessé léger\n");
+            }else{
+                printf("Gravité inconnue\n");
+            }
+
+            vic = vic->next;
+            num++;
+        }
+        veh = veh->next;
+    }
+    printf("========================================\n");
+}
+
 
 void free_avl(Leaf* a) {
     if (a == NULL) {
@@ -223,4 +347,50 @@ void free_avl(Leaf* a) {
     }
 
     free(a);
+}
+
+void menu_crash_data(char* filename){
+    printf("Chargement des données en cours...\n");
+    Leaf* root = load_crash_data(filename);
+    printf("Chargement terminé !\n");
+
+    int choice = -1;
+    int year = 0;
+    long collision_id = 0;
+
+    while(choice != 0){
+        printf("\n====== MENU CRASH DATA ======\n");
+        printf("1. Rechercher un accident\n");
+        printf("0. Quitter\n");
+        printf("Veuillez faire votre choix : ");
+
+        if(scanf("%d", &choice) != 1){
+            printf("Erreur de saisie\n");
+            free_avl(root);
+            exit(5);
+        }
+
+        if(choice == 1){
+            printf("Entrez l'année de l'accident (ex: 2005) : ");
+            if(scanf("%d", &year) != 1){
+                printf("Erreur de saisie\n");
+                free_avl(root);
+                exit(6);
+            }
+
+            printf("Entrez l'ID de l'accident (ex: 1 ou 00000001) : ");
+            if(scanf("%ld", &collision_id) != 1){
+                printf("Erreur de saisie\n");
+                free_avl(root);
+                exit(7);
+            }
+
+            long long key = year * 100000000 + collision_id;
+            Leaf* found = search_avl(root, key);
+            display_crash(found);
+        }else if(choice != 0){
+            printf("Choix incorrect, veuillez réessayer.\n");
+        }
+    }
+    free_avl(root);
 }
