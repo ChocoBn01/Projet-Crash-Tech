@@ -1,4 +1,5 @@
 #include "Code/year_data.h"
+#include "Code/crash_data.h"
 
 int main(int argc, char* argv[]) {
   if (argc != 3) {
@@ -9,7 +10,10 @@ int main(int argc, char* argv[]) {
     menu_year_data(argv[2]);
   }else if (strcmp(argv[1], "AGE_DATA") == 1) {
         printf("Mode AGE_DATA\n");
-  }else{
+  }else if(strcmp(argv[1], "CRASH_DATA") == 0){
+    menu_crash_data(argv[2]);
+  }
+  else{
     printf("Erreur : mode inconnu %s", argv[1]);
     return 1;
   }
