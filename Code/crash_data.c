@@ -44,7 +44,7 @@ void add_victim(Vehicle* veh, int user_type, int gender, int age, int severity) 
 }
 
 Vehicle* find_or_add_vehicle(Leaf* crash, char* vehicle_id, int purpose){
-    Vehicle* cur = crash->vehicle;
+    Vehicle* cur = crash->vehicles;
     Vehicle* prev = NULL;
 
     while(cur != NULL){
@@ -99,7 +99,7 @@ Leaf* create_leaf(long long key, int year, long collision_id){
 Leaf* rotate_left(Leaf* a){
     Leaf* pivot = a->rs;
     int eq_a = a->eq;
-    int eq_p = pivot->equilibre;
+    int eq_p = pivot->eq;
     a->rs = pivot->ls;
     pivot->ls = a;
     a->eq = eq_a - max_int(eq_p, 0) - 1;
@@ -111,7 +111,7 @@ Leaf* rotate_left(Leaf* a){
 Leaf* rotate_right(Leaf* a){
     Leaf* pivot = a->ls;
     int eq_a = a->eq;
-    int eq_p = pivot->equilibre;
+    int eq_p = pivot->eq;
     a->ls = pivot->rs;
     pivot->rs = a;
     a->eq = eq_a - min_int(eq_p, 0) + 1;
@@ -141,7 +141,7 @@ Leaf* balance_avl(Leaf* a){
         }
     }else if(a->eq <= -2){
         if(a->ls->eq <= 0){
-            return rotate_right(a;)
+            return rotate_right(a);
         }else{
             return double_rotate_right(a);
         }
@@ -235,9 +235,9 @@ Leaf* load_crash_data(char* filename){
             continue;
         }
 
-        long long key = year * 100000000 + collision_id;
+        long long key = (long long)year * 100000000 + collision_id;
         int age = year - birth_year;
-        if(birth_year <= 0 || year < 0){
+        if(birth_year <= 0 || age < 0){
             age = -1;
         }
         h = 0;
@@ -271,7 +271,7 @@ void display_crash(Leaf* crash){
             printf("Déplacement professionnel\n");
         }else if(veh->purpose == 5){
             printf("Loisirs\n");
-        }else if(veh->purpose == 6){
+        }else if(veh->purpose >= 6){
             printf("Autre\n");
         }else{
             printf("Non renseigné\n");
@@ -385,7 +385,7 @@ void menu_crash_data(char* filename){
                 exit(7);
             }
 
-            long long key = year * 100000000 + collision_id;
+            long long key = (long long)year * 100000000 + collision_id;
             Leaf* found = search_avl(root, key);
             display_crash(found);
         }else if(choice != 0){
