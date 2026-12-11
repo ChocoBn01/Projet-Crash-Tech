@@ -12,7 +12,7 @@ void free_gen(Gen* gen);
 int class_gen(int val);
 Age* crea_age(Node* node, Age* age);
 Gen* crea_gen(Node* node, Gen* gen);
-void crea_age_and_gen(Node* node, Age id_age, Gen id_gen);
+void crea_age_and_gen(Node* node, Age** id_age, Gen** id_gen);
 Node* crea_node(Accident accident, Node* node);
 void menu_age_data(char* filename);
 
