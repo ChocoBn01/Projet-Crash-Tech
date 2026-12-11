@@ -46,6 +46,7 @@ void init_tab(Tab tab[]) {
     }
 }
 
+// Reads the CSV file and fills in the table for the 20 years
 void load_data(char* filename, Tab tab[]) {
     init_tab(tab);
 
@@ -56,6 +57,7 @@ void load_data(char* filename, Tab tab[]) {
     }
 
     char line[512];
+    // Read the first line (the column headers) to skip it
     if (fgets(line, sizeof(line), f) == NULL) {
         printf("Le fichier est vide\n");
         fclose(f);
@@ -94,7 +96,7 @@ void load_data(char* filename, Tab tab[]) {
             tab[index].nb_minor_injuries++;
         }
 
-
+        // Temporary storage of collision_id to count unique accidents
         if (tab[index].nb_rows >= tab[index].capacity) {
             int new_cap;
             if (tab[index].capacity == 0) {
@@ -120,6 +122,7 @@ void load_data(char* filename, Tab tab[]) {
 
     fclose(f);
 
+    // For each year, we sort the IDs to count how many are different
     for (int i = 0; i < NB_YEARS; i++) {
         if (tab[i].nb_rows > 0) {
             quick_sort(tab[i].ids_temp, 0, tab[i].nb_rows - 1);
@@ -189,6 +192,7 @@ void display_best_worst(Tab tab[]) {
     printf("--------------------------------------\n");
 }
 
+// Main Menu for YEAR_DATA Mode
 void menu_year_data(char* filename) {
     Tab tab[NB_YEARS];
     load_data(filename, tab);
