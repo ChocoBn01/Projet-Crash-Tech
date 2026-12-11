@@ -1,4 +1,4 @@
-#include "Biblio.h"
+#include "age_data.h"
 //Fonction affichant les generations
 void aff_generation(int n){
     if(n==0){
