@@ -88,5 +88,6 @@ typedef struct Leaf{
     struct Leaf* rs;
 }Leaf;
 
-int get_int_or_long(int choice);
+int get_int();
+long get_long();
 #endif
