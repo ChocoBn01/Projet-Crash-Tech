@@ -1,5 +1,5 @@
 #include "Biblio.h"
-
+//Fonction affichant les generations
 void aff_generation(int n){
     if(n==0){
         printf("%-36s", "Generation missionnaire [1860-1882]");
@@ -32,6 +32,7 @@ void aff_generation(int n){
         printf("%-36s", "Generation inconnue");
     }
 }
+//Fonction affichant les pyramides
 void aff_type(Age* age, Gen* gen, int sort, int type, int max_walker, int max_driver, int max_passenger, int max_male, int max_female){
     double pct=0.0;
     int bars=0;
@@ -334,7 +335,7 @@ void aff_type(Age* age, Gen* gen, int sort, int type, int max_walker, int max_dr
         }
     }
 }
-
+//Fonction creant les valeurs maximales pour les pourcentages
 void pyramid(Age* age, Gen* gen,  int sort, int type){
     int max_walker=0;
     int max_driver=0;
@@ -366,7 +367,7 @@ void pyramid(Age* age, Gen* gen,  int sort, int type){
         aff_type(age, gen, sort, type, max_walker, max_driver, max_passenger, max_male, max_female);
     }
 }
-
+//Fonction centralisant les questions utilisateurs de age data
 int main_ask(int ask){
     int verif=0;
     int ans=-1;
@@ -416,6 +417,7 @@ int main_ask(int ask){
     }
     return ans;
 }
+//Fonctions de liberation memoire
 void free_node(Node* node){
     if(node==NULL){
         return;
@@ -437,6 +439,7 @@ void free_gen(Gen* gen){
     free_gen(gen->next);
     free(gen);
 }
+//Fonction permettant de donner une valeur entiere a chaque generation
 int class_gen(int val){
     if(val >= 1860 && val <= 1882){
         return 0;
@@ -467,6 +470,7 @@ int class_gen(int val){
     }
     return -1;
 }
+//Fonction creant toutes la liste chainee de l'age
 Age* crea_age(Node* node, Age* age){
     if(age==NULL){
         Age* new=malloc(sizeof(Age));
@@ -594,6 +598,7 @@ Age* crea_age(Node* node, Age* age){
     }
     return age;
 }
+//Fonction creant toutes la liste chainee des generations
 Gen* crea_gen(Node* node, Gen* gen){
     if(gen==NULL){
         Gen* new=malloc(sizeof(Gen));
@@ -721,12 +726,14 @@ Gen* crea_gen(Node* node, Gen* gen){
     }
     return gen;
 }
+//Fonction creant les listes chainees
 void crea_age_and_gen(Node* node, Age** id_age, Gen** id_gen){
     if(node!=NULL){
         *id_age=crea_age(node, *id_age);
         *id_gen=crea_gen(node, *id_gen);
     }
 }
+//Fonction creant la liste chainee des personnes
 Node* crea_node(Accident accident, Node* node){
     Node* new=malloc(sizeof(Node));
     if(new==NULL){
@@ -744,39 +751,40 @@ Node* crea_node(Accident accident, Node* node){
     new->next=node;
     return new;
 }
+//main
+void menu_age_data(char* filename) {
+    Node* node = NULL;
+    Age* age = NULL;
+    Gen* gen = NULL;
+    int age_gen = -1;
+    int sort = -1;
+    int type = -1;
 
-void main(int argc, char **argv){
-    Node* node=NULL;
-    Age* age=NULL;
-    Gen* gen=NULL;
-    int age_gen=-1;
-    int sort=-1;
-    int type=-1;
-    if(argc < 2){
-        printf("\nFichier manquant");
-        return 1;
-    }
-    while(1){
-        age_gen=main_ask(1);
-        if(age_gen!=0){
-            if(node==NULL){
-                FILE* file=fopen(argv[1], "r");
-                if(file==NULL){
-                    printf("\nErreur d'ouverture");
-                    return;
+    while (1) {
+        age_gen = main_ask(1);
+        if (age_gen != 0) {
+            if (node == NULL) {
+                FILE* file = fopen(filename, "r");
+                if (file == NULL) {
+                    printf("\nErreur d'ouverture\n");
+                    exit(1);
                 }
-                char* line=malloc(sizeof(char)*256);
-                if(line==NULL){
+                char* line = malloc(sizeof(char) * 256);
+                if (line == NULL) {
                     fclose(file);
-                    return;
+                    exit(1);
                 }
-                fgets(line, 256, file);
-                Accident accident;
-                accident.vehicle_id=malloc(sizeof(char)*8);
-                if(accident.vehicle_id==NULL){
+                if (fgets(line, 256, file) == NULL) {
                     free(line);
                     fclose(file);
-                    return;
+                    exit(1);
+                }
+                Accident accident;
+                accident.vehicle_id = malloc(sizeof(char) * 8);
+                if (accident.vehicle_id == NULL) {
+                    free(line);
+                    fclose(file);
+                    exit(1);
                 }
                 while (fgets(line, 256, file) != NULL) {
                     for (int i = 0; line[i] != '\0'; i++) {
@@ -784,8 +792,8 @@ void main(int argc, char **argv){
                             line[i] = ' ';
                         }
                     }
-                    if(sscanf(line, "%d %d %7s %d %d %d %d %d %d",&accident.year, &accident.collision_id, accident.vehicle_id, &accident.location, &accident.user_type, &accident.severity, &accident.gender, &accident.birth_year, &accident.purpose)==9){
-                        node=crea_node(accident, node);
+                    if (sscanf(line, "%d %d %7s %d %d %d %d %d %d", &accident.year, &accident.collision_id, accident.vehicle_id, &accident.location, &accident.user_type, &accident.severity, &accident.gender, &accident.birth_year, &accident.purpose) == 9) {
+                        node = crea_node(accident, node);
                         crea_age_and_gen(node, &age, &gen);
                     }
                 }
@@ -793,24 +801,21 @@ void main(int argc, char **argv){
                 free(line);
                 fclose(file);
             }
-            sort=main_ask(2);
-            if(sort==1){
-                type=main_ask(3);
+            sort = main_ask(2);
+            if (sort == 1) {
+                type = main_ask(3);
+            } else if (sort == 2) {
+                type = main_ask(4);
             }
-            else if(sort==2){
-                type=main_ask(4);
-            }
-            if(sort!=0 && type!=0){
-                if(age_gen==1){
+            if (sort != 0 && type != 0) {
+                if (age_gen == 1) {
                     pyramid(age, NULL, sort, type);
-                }
-                else{
-                    pyramid(NULL, gen , sort, type);
+                } else {
+                    pyramid(NULL, gen, sort, type);
                 }
             }
-        }
-        else{
-            if(node!=NULL){
+        } else {
+            if (node != NULL) {
                 free_node(node);
                 free_age(age);
                 free_gen(gen);
