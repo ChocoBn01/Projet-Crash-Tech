@@ -39,18 +39,18 @@ Le programme prend obligatoirement deux arguments : le mode de traitement et le 
 
 **1. Mode YEAR_DATA (statistiques par année de 2005 à 2024)**
 ```bash
-./crashTech YEAR_DATA "nom_du_fichier.csv"
+./crashTech YEAR_DATA "Data (small)/cy_crash_tech_small_sorted.csv"
 ```
 Permet de consulter le nombre total d'accidents et la répartition des victimes (indemnes, morts, blessés graves, blessés légers) pour une année donnée, ainsi que la meilleure et la pire année.
 
 **2. Mode AGE_DATA (pyramide des âges)**
 ```bash
-./crashTech AGE_DATA "nom_du_fichier.csv"
+./crashTech AGE_DATA "Data (small)/cy_crash_tech_small_sorted.csv"
 ```
 Permet d'afficher la répartition des personnes impliquées selon l'âge ou la génération, avec filtrage par type d'usager (piéton, conducteur, passager) ou par genre.
 
 **3. Mode CRASH_DATA (recherche d'un accident)**
 ```bash
-./crashTech CRASH_DATA "nom_du_fichier.csv"
+./crashTech CRASH_DATA "Data (small)/cy_crash_tech_small_sorted.csv"
 ```
 Permet de rechercher un accident à partir de son année et de son `collision_id` afin d'afficher les véhicules impliqués, leur motif de trajet et le détail de chaque victime.
