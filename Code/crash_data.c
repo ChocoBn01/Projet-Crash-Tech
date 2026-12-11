@@ -14,7 +14,7 @@ int max_int(int a, int b) {
     return b;
 }
 
-
+// Create a new victim node
 Victim* create_victim(int user_type, int gender, int age, int severity) {
     Victim* v = malloc(sizeof(Victim));
     if (v == NULL) {
@@ -29,7 +29,7 @@ Victim* create_victim(int user_type, int gender, int age, int severity) {
     return v;
 }
 
-
+// Add a victim at the end of a vehicle's victim list
 void add_victim(Vehicle* veh, int user_type, int gender, int age, int severity) {
     Victim* v = create_victim(user_type, gender, age, severity);
     if (veh->victims == NULL) {
@@ -43,12 +43,14 @@ void add_victim(Vehicle* veh, int user_type, int gender, int age, int severity) 
     }
 }
 
+// Find a vehicle in an accident, or create it if not found
 Vehicle* find_or_add_vehicle(Leaf* crash, char* vehicle_id, int purpose){
     Vehicle* cur = crash->vehicles;
     Vehicle* prev = NULL;
 
     while(cur != NULL){
         if(strcmp(cur->vehicle_id, vehicle_id) == 0){
+            // Update trip purpose if a passenger line was read before the driver line
             if(cur->purpose <= 0 && purpose > 0){
                 cur->purpose = purpose;
             }
@@ -76,6 +78,7 @@ Vehicle* find_or_add_vehicle(Leaf* crash, char* vehicle_id, int purpose){
     return new_veh;
 }
 
+// Create a new AVL node (1 node = 1 accident)
 Leaf* create_leaf(long long key, int year, long collision_id){
     Leaf* node = malloc(sizeof(Leaf));
     if(node == NULL){
@@ -131,7 +134,7 @@ Leaf* double_rotate_left(Leaf* a){
     return rotate_left(a);
 }
 
-
+// Rebalance AVL node if eq == 2 or eq == -2
 Leaf* balance_avl(Leaf* a){
     if(a->eq >= 2){
         if(a->rs->eq >= 0){
@@ -149,7 +152,7 @@ Leaf* balance_avl(Leaf* a){
     return a;
 }
 
-
+// Insert an accident into the AVL (or add a victim if the accident already exists)
 Leaf* insert_avl(Leaf* a, long long key, int year, long collision_id,
                 char* vehicle_id, int purpose, int user_type,
                 int gender, int age, int severity, int* h){
@@ -169,6 +172,7 @@ Leaf* insert_avl(Leaf* a, long long key, int year, long collision_id,
         a->rs = insert_avl(a->rs, key, year, collision_id, vehicle_id,
                            purpose, user_type, gender, age, severity, h);
     }else{
+        // The accident already exists: just add the vehicle/victim
         *h = 0;
         Vehicle* veh = find_or_add_vehicle(a, vehicle_id, purpose);
         add_victim(veh, user_type, gender, age, severity);
@@ -187,7 +191,7 @@ Leaf* insert_avl(Leaf* a, long long key, int year, long collision_id,
     return a;
 }
 
-
+// Search an accident by key in the AVL
 Leaf* search_avl(Leaf* a, long long key){
     if(a == NULL){
         return NULL;
@@ -201,6 +205,7 @@ Leaf* search_avl(Leaf* a, long long key){
     }
 }
 
+// Read the CSV file and build the AVL tree
 Leaf* load_crash_data(char* filename){
     FILE* f = fopen(filename, "r");
     if(f == NULL){
@@ -325,7 +330,7 @@ void display_crash(Leaf* crash){
     printf("========================================\n");
 }
 
-
+// Free all memory allocated for the AVL and its linked lists
 void free_avl(Leaf* a) {
     if (a == NULL) {
         return;
@@ -349,6 +354,7 @@ void free_avl(Leaf* a) {
     free(a);
 }
 
+// Menu for CRASH_DATA mode
 void menu_crash_data(char* filename){
     printf("Chargement des données en cours...\n");
     Leaf* root = load_crash_data(filename);
