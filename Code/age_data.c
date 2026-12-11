@@ -6,25 +6,25 @@ void aff_generation(int n){
         printf("%-36s", "Generation missionnaire [1860-1882]");
     }
     else if(n==1){
-        printf("%-36s", "Generation perdue [1883-1900]");
+        printf("%-36s", "Generation perdue [1883-600]");
     }
     else if(n==2){
-        printf("%-36s", "Generation grandiose [1901-1927]");
+        printf("%-36s", "Generation grandiose [601-627]");
     }
     else if(n==3){
-        printf("%-36s", "Generation silencieuse [1928-1945]");
+        printf("%-36s", "Generation silencieuse [628-645]");
     }
     else if(n==4){
-        printf("%-36s", "Baby-Boomers [1946-1964]");
+        printf("%-36s", "Baby-Boomers [646-664]");
     }
     else if(n==5){
-        printf("%-36s", "Generation X [1965-1980]");
+        printf("%-36s", "Generation X [665-680]");
     }
     else if(n==6){
-        printf("%-36s", "Generation Y (Millenials)[1981-1996]");
+        printf("%-36s", "Generation Y (Millenials)[681-696]");
     }
     else if(n==7){
-        printf("%-36s", "Generation Z [1997-2012]");
+        printf("%-36s", "Generation Z [697-2012]");
     }
     else if(n==8){
         printf("%-36s", "Generation Alpha [2013-2024]");
@@ -57,13 +57,28 @@ void aff_type(Age* age, Gen* gen, int sort, int type, int max_walker, int max_dr
                         bars=80;
                     }
                     if(count==0){
-                        printf("%6d ans  | %6d ou   0.0 %%| :[", p->age, count);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou   0.0 %%| :[", p->age, count);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou   0.0 %%| :[", p->age, count);
+                        }
                     }
                     else if(pct<1.0){
-                        printf("%6d ans  | %6d ou  <1.0 %%| :[", p->age, count);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou   <1.0 %%| :[", p->age, count);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou   <1.0 %%| :[", p->age, count);
+                        }
                     }
                     else{
-                        printf("%6d ans  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        }
                     }
                     for(int i=0; i<bars; i++){
                         printf("###");
@@ -86,13 +101,28 @@ void aff_type(Age* age, Gen* gen, int sort, int type, int max_walker, int max_dr
                         bars=80;
                     }
                     if(count==0){
-                        printf("%6d ans  | %6d ou   0.0 %%| :[", p->age, count);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou   0.0 %%| :[", p->age, count);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou   0.0 %%| :[", p->age, count);
+                        }
                     }
                     else if(pct<1.0){
-                        printf("%6d ans  | %6d ou  <1.0 %%| :[", p->age, count);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou   <1.0 %%| :[", p->age, count);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou   <1.0 %%| :[", p->age, count);
+                        }
                     }
                     else{
-                        printf("%6d ans  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        }
                     }
                     for(int i=0; i<bars; i++){
                         printf("###");
@@ -115,13 +145,28 @@ void aff_type(Age* age, Gen* gen, int sort, int type, int max_walker, int max_dr
                         bars=80;
                     }
                     if(count==0){
-                        printf("%6d ans  | %6d ou   0.0 %%| :[", p->age, count);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou   0.0 %%| :[", p->age, count);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou   0.0 %%| :[", p->age, count);
+                        }
                     }
                     else if(pct<1.0){
-                        printf("%6d ans  | %6d ou  <1.0 %%| :[", p->age, count);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou   <1.0 %%| :[", p->age, count);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou   <1.0 %%| :[", p->age, count);
+                        }
                     }
                     else{
-                        printf("%6d ans  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        }
                     }
                     for(int i=0; i<bars; i++){
                         printf("###");
@@ -146,13 +191,28 @@ void aff_type(Age* age, Gen* gen, int sort, int type, int max_walker, int max_dr
                         bars=80;
                     }
                     if(count==0){
-                        printf("%6d ans  | %6d ou   0.0 %%| :[", p->age, count);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou   0.0 %%| :[", p->age, count);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou   0.0 %%| :[", p->age, count);
+                        }
                     }
                     else if(pct<1.0){
-                        printf("%6d ans  | %6d ou  <1.0 %%| :[", p->age, count);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou   <1.0 %%| :[", p->age, count);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou   <1.0 %%| :[", p->age, count);
+                        }
                     }
                     else{
-                        printf("%6d ans  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        }
                     }
                     for(int i=0; i<bars; i++){
                         printf("###");
@@ -175,13 +235,28 @@ void aff_type(Age* age, Gen* gen, int sort, int type, int max_walker, int max_dr
                         bars=80;
                     }
                     if(count==0){
-                        printf("%6d ans  | %6d ou   0.0 %%| :[", p->age, count);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou   0.0 %%| :[", p->age, count);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou   0.0 %%| :[", p->age, count);
+                        }
                     }
                     else if(pct<1.0){
-                        printf("%6d ans  | %6d ou  <1.0 %%| :[", p->age, count);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou   <1.0 %%| :[", p->age, count);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou   <1.0 %%| :[", p->age, count);
+                        }
                     }
                     else{
-                        printf("%6d ans  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        if(p->age==-1){
+                            printf("%6d ???  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        }
+                        else{
+                            printf("%6d ans  | %6d ou %5.1f %%| :[", p->age, count, pct);
+                        }
                     }
                     for(int i=0; i<bars; i++){
                         printf("###");
@@ -375,9 +450,7 @@ int main_ask(int ask){
     if(ask==1){
         while(verif==0){
             printf("\n\n\nDe quel maniere voulez vous trier les donnees :\n          -En fonction de l'age  [tapez 1]\n          -En fonction de la generation  [tapez 2]\n          -Quitter [tapez 0]\n");
-            if(get_int()!=1){
-                return 0;
-            }
+            ans=get_int();
             if(ans==0||ans==1||ans==2){
                 verif=1;
             }
@@ -386,9 +459,7 @@ int main_ask(int ask){
     else if(ask==2){
         while(verif==0){
             printf("\n\n\nQue voulez vous analyser :\n          -Statistique en fonction du type de personne(pieton, passager ou conduteur)  [tapez 1]\n          -Statistique en fonction du genre  [tapez 2]\n          -Quitter [tapez 0]\n");
-            if(get_int()!=1){
-                return 0;
-            }
+            ans=get_int();
             if(ans==0||ans==1||ans==2){
                 verif=1;
             }
@@ -397,9 +468,7 @@ int main_ask(int ask){
     else if(ask==3){
         while(verif==0){
             printf("\n\nDe quel type de personne voulez vous les infos :\n          -Les pietons  [tapez 1]\n          -Les conducteurs  [tapez 2]\n          -Les passagers  [tapez 3]\n          -Quitter  [tapez 0]\n");
-            if(get_int()!=1){
-                return 0;
-            }
+            ans=get_int();
             if(ans==1||ans==2||ans==3||ans==0){
                 verif=1;
             }
@@ -408,9 +477,7 @@ int main_ask(int ask){
     else{
         while(verif==0){
             printf("\n\nDe quel sexe voulez vous les infos :\n          -Les hommes  [tapez 1]\n          -Les femmes  [tapez 2]\n          -Quitter  [tapez 0]\n");
-            if(get_int()!=1){
-                return 0;
-            }
+            ans=get_int();
             if(ans==1||ans==2||ans==0){
                 verif=1;
             }
@@ -445,25 +512,25 @@ int class_gen(int val){
     if(val >= 1860 && val <= 1882){
         return 0;
     }
-    else if(val >= 1883 && val <= 1900){
+    else if(val >= 1883 && val <= 600){
         return 1;
     }
-    else if(val >= 1901 && val <= 1927){
+    else if(val >= 601 && val <= 627){
         return 2;
     }
-    else if(val >= 1928 && val <= 1945){
+    else if(val >= 628 && val <= 645){
         return 3;
     }
-    else if(val >= 1946 && val <= 1964){
+    else if(val >= 646 && val <= 664){
         return 4;
     }
-    else if(val >= 1965 && val <= 1980){
+    else if(val >= 665 && val <= 680){
         return 5;
     }
-    else if(val >= 1981 && val <= 1996){
+    else if(val >= 681 && val <= 696){
         return 6;
     }
-    else if(val >= 1997 && val <= 2012){
+    else if(val >= 697 && val <= 2012){
         return 7;
     }
     else if(val >= 2013 && val <= 2024){
@@ -479,6 +546,9 @@ Age* crea_age(Node* node, Age* age){
             return age;
         }
         new->age=2024-node->accident.birth_year;
+        if(new->age>=130){
+            new->age=-1;
+        }
         if(node->accident.user_type==1){
             new->walker=0;
             new->driver=1;
@@ -508,12 +578,18 @@ Age* crea_age(Node* node, Age* age){
     else{
         Age* p=age;
         int age_val=2024-node->accident.birth_year;
+        if(age_val>=130){
+            age_val=-1;
+        }
         if(age_val<p->age){
             Age* new=malloc(sizeof(Age));
             if(new==NULL){
                 return age;
             }
             new->age=2024-node->accident.birth_year;
+            if(new->age>=130){
+                new->age=-1;
+            }
             if(node->accident.user_type==1){
                 new->walker=0;
                 new->driver=1;
