@@ -1,4 +1,5 @@
 #include "age_data.h"
+#include "Biblio.h"
 //Fonction affichant les generations
 void aff_generation(int n){
     if(n==0){
@@ -374,7 +375,7 @@ int main_ask(int ask){
     if(ask==1){
         while(verif==0){
             printf("\n\n\nDe quel maniere voulez vous trier les donnees :\n          -En fonction de l'age  [tapez 1]\n          -En fonction de la generation  [tapez 2]\n          -Quitter [tapez 0]\n");
-            if(scanf("%d", &ans)!=1){
+            if(get_int()!=1){
                 return 0;
             }
             if(ans==0||ans==1||ans==2){
@@ -385,7 +386,7 @@ int main_ask(int ask){
     else if(ask==2){
         while(verif==0){
             printf("\n\n\nQue voulez vous analyser :\n          -Statistique en fonction du type de personne(pieton, passager ou conduteur)  [tapez 1]\n          -Statistique en fonction du genre  [tapez 2]\n          -Quitter [tapez 0]\n");
-            if(scanf("%d", &ans)!=1){
+            if(get_int()!=1){
                 return 0;
             }
             if(ans==0||ans==1||ans==2){
@@ -396,7 +397,7 @@ int main_ask(int ask){
     else if(ask==3){
         while(verif==0){
             printf("\n\nDe quel type de personne voulez vous les infos :\n          -Les pietons  [tapez 1]\n          -Les conducteurs  [tapez 2]\n          -Les passagers  [tapez 3]\n          -Quitter  [tapez 0]\n");
-            if(scanf("%d", &ans)!=1){
+            if(get_int()!=1){
                 return 0;
             }
             if(ans==1||ans==2||ans==3||ans==0){
@@ -407,7 +408,7 @@ int main_ask(int ask){
     else{
         while(verif==0){
             printf("\n\nDe quel sexe voulez vous les infos :\n          -Les hommes  [tapez 1]\n          -Les femmes  [tapez 2]\n          -Quitter  [tapez 0]\n");
-            if(scanf("%d", &ans)!=1){
+            if(get_int()!=1){
                 return 0;
             }
             if(ans==1||ans==2||ans==0){
