@@ -207,16 +207,14 @@ void menu_year_data(char* filename) {
         printf("0. Quitter\n");
         printf("Veuillez faire votre choix : ");
 
-        if (scanf("%d", &choice) != 1) {
-            printf("Erreur de saisie\n");
-            exit(3);
-        }
+        choice = get_int();
+
         if (choice == 1) {
             do {
                 printf("Entrer une annee entre 2005 et 2024 : ");
-                if (scanf("%d", &year) != 1) {
-                    printf("Erreur de saisie\n");
-                    exit(4);
+                year = get_int();
+                if (year < MIN_YEAR || year > MAX_YEAR) {
+                    printf("Annee invalide, veuillez entrer une annee entre %d et %d.\n", MIN_YEAR, MAX_YEAR);
                 }
             } while (year < MIN_YEAR || year > MAX_YEAR);
             display_year(tab, year);
