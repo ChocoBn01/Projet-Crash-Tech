@@ -355,7 +355,7 @@ void free_avl(Leaf* a) {
 }
 
 // Menu for CRASH_DATA mode
-void menu_crash_data(char* filename){
+void menu_crash_data(char* filename) {
     printf("Chargement des données en cours...\n");
     Leaf* root = load_crash_data(filename);
     printf("Chargement terminé !\n");
@@ -364,37 +364,35 @@ void menu_crash_data(char* filename){
     int year = 0;
     long collision_id = 0;
 
-    while(choice != 0){
+    while (choice != 0) {
         printf("\n====== MENU CRASH DATA ======\n");
         printf("1. Rechercher un accident\n");
         printf("0. Quitter\n");
         printf("Veuillez faire votre choix : ");
 
-        if(scanf("%d", &choice) != 1){
-            printf("Erreur de saisie\n");
-            free_avl(root);
-            exit(5);
-        }
+        choice = get_int();
 
-        if(choice == 1){
-            printf("Entrez l'année de l'accident (ex: 2005) : ");
-            if(scanf("%d", &year) != 1){
-                printf("Erreur de saisie\n");
-                free_avl(root);
-                exit(6);
-            }
+        if (choice == 1) {
+            do {
+                printf("Entrez l'année de l'accident (ex: 2005) : ");
+                year = get_int();
+                if (year < MIN_YEAR || year > MAX_YEAR) {
+                    printf("Année invalide, veuillez entrer une année entre %d et %d.\n", MIN_YEAR, MAX_YEAR);
+                }
+            } while (year < MIN_YEAR || year > MAX_YEAR);
 
-            printf("Entrez l'ID de l'accident (ex: 1 ou 00000001) : ");
-            if(scanf("%ld", &collision_id) != 1){
-                printf("Erreur de saisie\n");
-                free_avl(root);
-                exit(7);
-            }
+            do {
+                printf("Entrez l'ID de l'accident (ex: 1 ou 00000001) : ");
+                collision_id = get_long();
+                if (collision_id <= 0) {
+                    printf("ID invalide, veuillez entrer un nombre positif.\n");
+                }
+            } while (collision_id <= 0);
 
             long long key = (long long)year * 100000000 + collision_id;
             Leaf* found = search_avl(root, key);
             display_crash(found);
-        }else if(choice != 0){
+        } else if (choice != 0) {
             printf("Choix incorrect, veuillez réessayer.\n");
         }
     }
