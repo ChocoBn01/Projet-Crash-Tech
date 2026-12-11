@@ -439,7 +439,7 @@ void free_gen(Gen* gen){
     free_gen(gen->next);
     free(gen);
 }
-//Fonction permettant de donner une valeur entiere a chaque generation
+//Fonction permettant de donner la valeur de la generation selon l'age
 int class_gen(int val){
     if(val >= 1860 && val <= 1882){
         return 0;
