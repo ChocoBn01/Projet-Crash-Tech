@@ -745,7 +745,7 @@ Node* crea_node(Accident accident, Node* node){
     return new;
 }
 
-int main(int argc, char **argv){
+void main(int argc, char **argv){
     Node* node=NULL;
     Age* age=NULL;
     Gen* gen=NULL;
@@ -763,12 +763,12 @@ int main(int argc, char **argv){
                 FILE* file=fopen(argv[1], "r");
                 if(file==NULL){
                     printf("\nErreur d'ouverture");
-                    return 1;
+                    return;
                 }
                 char* line=malloc(sizeof(char)*256);
                 if(line==NULL){
                     fclose(file);
-                    return 1;
+                    return;
                 }
                 fgets(line, 256, file);
                 Accident accident;
@@ -776,7 +776,7 @@ int main(int argc, char **argv){
                 if(accident.vehicle_id==NULL){
                     free(line);
                     fclose(file);
-                    return 1;
+                    return;
                 }
                 while (fgets(line, 256, file) != NULL) {
                     for (int i = 0; line[i] != '\0'; i++) {
@@ -815,7 +815,7 @@ int main(int argc, char **argv){
                 free_age(age);
                 free_gen(gen);
             }
-            return 0;
+            return;
         }
     }
 }
