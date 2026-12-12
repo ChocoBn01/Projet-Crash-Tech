@@ -490,22 +490,31 @@ void free_node(Node* node){
     if(node==NULL){
         return;
     }
-    free_node(node->next);
-    free(node);
+    while(node!=NULL){
+        Node* temp=node;
+        node=node->next;
+        free(temp);
+    }
 }
 void free_age(Age* age){
     if(age==NULL){
         return;
     }
-    free_age(age->next);
-    free(age);
+    while(age!=NULL){
+        Age* temp=age;
+        age=age->next;
+        free(temp);
+    }
 }
 void free_gen(Gen* gen){
     if(gen==NULL){
         return;
     }
-    free_gen(gen->next);
-    free(gen);
+    while(gen!=NULL){
+        Gen* temp=gen;
+        gen=gen->next;
+        free(temp);
+    }
 }
 //Fonction permettant de donner la valeur de la generation selon l'age
 int class_gen(int val){
